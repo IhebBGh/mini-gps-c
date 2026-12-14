@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compiler Mini GPS",
+      "type": "shell",
+      "command": "gcc",
+      "args": [
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "main.c",
+        "donnees.c",
+        "graphe.c",
+        "fichier.c",
+        "interface.c",
+        "-o",
+        "gps.exe"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": "$gcc",
+      "group": "build"
+    },
+    {
+      "label": "Lancer Mini GPS",
+      "type": "shell",
+      "command": ".\\gps.exe",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": "Compiler Mini GPS",
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}
